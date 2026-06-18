@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>마케팅 1팀 · 5–6월 콘텐츠 현황 보고서</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    /* base */
+    --ink:#1a2230;
+    --ink-soft:#5a6675;
+    --paper:#f5f7fa;
+    --paper-2:#eef2f7;
+    --card:#ffffff;
+    --line:#e2e8f0;
+    /* main accent */
+    --accent0:#3a6ea5;     /* 메인 파랑 */
+    --accent0-soft:#eaf1f9;
+    /* section colors */
+    --sec01:#d64545;       /* 빨강 */
+    --sec02:#3a6ea5;       /* 파랑 */
+    --sec03:#7c5cbf;       /* 보라 */
+    --sec04:#6aa84f;       /* 연두 */
+    --sec05:#1aa3a3;       /* 민트 */
+    --sec06:#d68a1e;       /* 추가(앰버) */
+    --sec07:#c0468a;       /* 추가(자홍) */
+    /* roas */
+    --roas-high:#1f9d57;
+    --roas-high-bg:#e6f6ed;
+    --roas-mid:#b07d12;
+    --roas-mid-bg:#fbf2dc;
+    --roas-low:#d64545;
+    --roas-low-bg:#fbe9e9;
+    --shadow:0 1px 2px rgba(26,34,48,.04), 0 12px 32px -20px rgba(26,34,48,.35);
+    --font:"Pretendard","Pretendard Variable",-apple-system,BlinkMacSystemFont,"Apple SD Gothic Neo",sans-serif;
+    --mono:"DM Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:var(--font);
+    color:var(--ink);
+    background:var(--paper);
+    line-height:1.65;
+    word-break:keep-all;
+    overflow-wrap:break-word;
+    -webkit-font-smoothing:antialiased;
+    letter-spacing:-.01em;
+  }
+  .grain{display:none}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 24px 100px;position:relative;z-index:2}
+  .num{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+
+  /* ---------- Masthead ---------- */
+  header.mast{padding:56px 0 34px;position:relative}
+  .kicker{font-weight:700;font-size:.74rem;letter-spacing:.16em;
+    text-transform:uppercase;color:var(--accent0);margin-bottom:16px}
+  .mast h1{font-weight:800;font-size:clamp(2.1rem,5.2vw,3.4rem);
+    line-height:1.12;letter-spacing:-.035em;color:var(--ink)}
+  .mast h1 .yr{font-weight:700;color:var(--accent0)}
+  .mast .sub{margin-top:18px;font-size:1.01rem;color:var(--ink-soft);max-width:64ch;text-wrap:pretty}
+  /* KPI banner */
+  .kpi-banner{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;margin-top:30px;
+    background:var(--line);border:1px solid var(--line);border-radius:16px;overflow:hidden;box-shadow:var(--shadow)}
+  .kpi-banner .cell{background:var(--card);padding:20px 22px}
+  .kpi-banner .lbl{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);font-weight:600;margin-bottom:8px}
+  .kpi-banner .v{font-family:var(--mono);font-weight:500;font-size:1.6rem;line-height:1;letter-spacing:-.04em;color:var(--ink)}
+  @media(max-width:680px){.kpi-banner{grid-template-columns:repeat(2,1fr)}}
+
+  /* ---------- Section ---------- */
+  section{margin-top:58px;scroll-margin-top:20px}
+  .sec-head{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+  .sec-num{font-family:var(--mono);font-weight:500;color:#fff;
+    border-radius:10px;width:40px;height:40px;flex:none;
+    display:grid;place-items:center;font-size:1rem}
+  .sec-head h2{font-weight:800;font-size:clamp(1.4rem,3.2vw,1.9rem);letter-spacing:-.035em}
+  .sec-desc{color:var(--ink-soft);font-size:.95rem;margin:6px 0 24px;padding-left:54px;max-width:74ch;text-wrap:balance}
+  .sec-desc::before{content:"▪️ ";font-style:normal}
+  .s1 .sec-desc::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:2px;background:var(--sec01);margin-right:7px;vertical-align:baseline}
+  .s2 .sec-desc::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:2px;background:var(--sec02);margin-right:7px}
+  .s3 .sec-desc::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:2px;background:var(--sec03);margin-right:7px}
+  .s4 .sec-desc::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:2px;background:var(--sec04);margin-right:7px}
+  .s5 .sec-desc::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:2px;background:var(--sec05);margin-right:7px}
+  .s6 .sec-desc::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:2px;background:var(--sec06);margin-right:7px}
+  .s7 .sec-desc::before{content:"";display:inline-block;width:.62em;height:.62em;border-radius:2px;background:var(--sec07);margin-right:7px}
+  .s2 .sec-desc.red-mark::before{background:var(--sec01)}
+  /* per-section accent */
+  .s1 .sec-num{background:var(--sec01)} .s1 h3{color:var(--sec01)!important} .s1 .sec-num{box-shadow:0 4px 12px -4px var(--sec01)}
+  .s2 .sec-num{background:var(--sec02)} .s2 h3{color:var(--sec02)!important}
+  .s3 .sec-num{background:var(--sec03)} .s3 h3{color:var(--sec03)!important}
+  .s4 .sec-num{background:var(--sec04)} .s4 h3{color:var(--sec04)!important}
+  .s5 .sec-num{background:var(--sec05)} .s5 h3{color:var(--sec05)!important}
+  .s6 .sec-num{background:var(--sec06)} .s6 h3{color:var(--sec06)!important}
+  .s7 .sec-num{background:var(--sec07)}
+
+  /* ---------- KPI cards ---------- */
+  .kpi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(168px,1fr));gap:14px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;
+    box-shadow:var(--shadow);position:relative;overflow:hidden}
+  .kpi::before{content:"";position:absolute;top:0;left:0;width:4px;height:100%;background:var(--accent0)}
+  .kpi.green::before{background:var(--roas-high)}
+  .kpi.red::before{background:var(--roas-low)}
+  .kpi .lbl{font-size:.71rem;letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:9px;font-weight:600}
+  .kpi .val{font-family:var(--mono);font-weight:500;font-size:1.9rem;line-height:1;letter-spacing:-.05em}
+  .kpi .val small{font-size:.9rem;color:var(--ink-soft);font-weight:500;letter-spacing:0;font-family:var(--font)}
+  .kpi .delta{margin-top:8px;font-size:.79rem;font-weight:600}
+  .up{color:var(--roas-high)} .down{color:var(--roas-low)}
+
+  /* ---------- Tables (card) ---------- */
+  .tbl-wrap{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  table{width:100%;border-collapse:collapse;font-size:.88rem}
+  caption{caption-side:top;text-align:left;font-weight:700;
+    font-size:1rem;padding:16px 20px 4px;color:var(--ink);letter-spacing:-.02em}
+  thead th{background:var(--paper-2);font-weight:700;font-size:.72rem;letter-spacing:.03em;
+    text-transform:uppercase;color:var(--ink-soft);text-align:right;padding:11px 16px;border-bottom:1px solid var(--line)}
+  thead th:first-child{text-align:left}
+  tbody td{padding:11px 16px;text-align:right;border-bottom:1px solid var(--paper-2)}
+  tbody td:not(:first-child){font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+  tbody td:first-child{text-align:left;font-weight:600;color:var(--ink)}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover{background:var(--accent0-soft)}
+  tr.total td{background:var(--paper-2);font-weight:700;border-top:1px solid var(--line)}
+  .name-sm{font-size:.8rem;color:var(--ink-soft);font-weight:400;font-family:var(--font)}
+  .roas{font-family:var(--mono);font-weight:500;letter-spacing:-.02em}
+  .roas-high{color:var(--roas-high);font-weight:500}
+  .roas-low{color:var(--roas-low);font-weight:500}
+  .pill{display:inline-block;padding:2px 9px;border-radius:20px;font-size:.74rem;font-weight:700;font-family:var(--font)}
+  .pill.good{background:var(--roas-high-bg);color:var(--roas-high)}
+  .pill.mid{background:var(--roas-mid-bg);color:var(--roas-mid)}
+  .pill.warn{background:var(--roas-low-bg);color:var(--roas-low)}
+  .fire{color:var(--sec01);font-weight:500}
+
+  /* ---------- Callout ---------- */
+  .note{margin-top:20px;padding:17px 20px;border-left:4px solid var(--accent0);
+    background:var(--accent0-soft);border-radius:0 10px 10px 0;font-size:.92rem}
+  .note.warn{border-left-color:var(--roas-low);background:var(--roas-low-bg)}
+  .note.good{border-left-color:var(--roas-high);background:var(--roas-high-bg)}
+  .note b{color:var(--ink)}
+  .note .tag{font-size:.69rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:var(--accent0);display:block;margin-bottom:6px}
+  .note.warn .tag{color:var(--roas-low)} .note.good .tag{color:var(--roas-high)}
+
+  ul.takeaways{list-style:none;margin-top:16px;padding-left:54px;display:grid;gap:11px}
+  ul.takeaways li{position:relative;padding-left:22px;font-size:.93rem}
+  ul.takeaways li::before{content:"▸";position:absolute;left:0;color:var(--accent0);font-weight:700}
+
+  .twocol{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media(max-width:680px){.twocol{grid-template-columns:1fr}.sec-desc,ul.takeaways{padding-left:0}}
+
+  h3.sub-h{margin:30px 0 4px;padding-left:54px;font-weight:700;font-size:1.02rem;letter-spacing:-.02em}
+  @media(max-width:680px){h3.sub-h{padding-left:0}}
+
+  /* 운영 리듬 flow */
+  .rhythm{display:grid;grid-template-columns:repeat(4,1fr);align-items:stretch;gap:8px;margin-top:14px}
+  .rhythm .step{display:flex;align-items:center;gap:9px;background:var(--card);position:relative;
+    border:1px solid var(--line);border-left:3px solid var(--sec06);border-radius:11px;
+    padding:11px 15px;font-size:.88rem;font-weight:600;color:var(--ink);box-shadow:var(--shadow)}
+  .rhythm .step small{font-weight:400;color:var(--ink-soft);font-size:.76rem;margin-left:2px}
+  .rhythm .step .n{font-family:var(--mono);font-weight:500;font-size:.8rem;color:#fff;flex-shrink:0;
+    background:var(--sec06);width:21px;height:21px;border-radius:6px;display:grid;place-items:center}
+  .rhythm .step:not(:last-child)::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);
+    color:var(--sec06);font-weight:700;font-size:1.05rem;z-index:1}
+  @media(max-width:680px){.rhythm{grid-template-columns:1fr;gap:14px}
+    .rhythm .step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-13px;transform:translateX(-50%)}}
+
+  /* 버섯목 킬콘 gallery */
+  .ad-link{display:inline-block;margin-left:6px;color:var(--sec01);font-weight:700;text-decoration:none;
+    border-bottom:1.5px solid var(--sec01);padding-bottom:1px}
+  .ad-link:hover{opacity:.7}
+  .killcon{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:8px}
+  .killcon .kc{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;
+    box-shadow:var(--shadow);margin:0;display:flex;flex-direction:column}
+  .killcon .kc img{width:100%;aspect-ratio:9/16;object-fit:cover;display:block;background:#000}
+  .killcon .kc figcaption{padding:11px 13px 14px;font-size:.8rem;color:var(--ink-soft);line-height:1.5}
+  .killcon .kc-tag{display:block;font-size:.68rem;letter-spacing:.04em;font-weight:700;
+    color:var(--sec01);margin-bottom:5px;text-transform:uppercase}
+  @media(max-width:880px){.killcon{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.killcon{grid-template-columns:1fr}}
+
+  footer{margin-top:78px;padding-top:24px;border-top:1px solid var(--line);
+    font-size:.8rem;color:var(--ink-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+  .disc{margin-top:14px;font-size:.78rem;color:#8a96a6;padding-left:54px;max-width:76ch}
+  @media(max-width:680px){.disc{padding-left:0}}
+
+  .rv{opacity:0;transform:translateY(14px);animation:rise .6s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* ---------- 추가: 매체 블록 / 입력란 / 추천 ---------- */
+  .media-block{margin-top:22px}
+  .media-block .mh{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+  .media-block .badge{font-family:var(--mono);font-weight:500;font-size:.72rem;letter-spacing:.04em;
+    color:#fff;padding:4px 11px;border-radius:8px}
+  .badge.meta{background:var(--sec02)} .badge.gfa{background:var(--sec04)} .badge.ggl{background:var(--sec06)}
+  .media-block .mh b{font-size:.96rem;letter-spacing:-.02em}
+  .media-block .mh .sm{font-size:.82rem;color:var(--ink-soft);font-weight:500}
+
+  /* 입력 가능한 표 */
+  .editable caption{color:var(--sec07)}
+  td.input-cell{background:#fffdf7;color:#b08900;font-style:italic}
+  .editable tbody td[contenteditable]{outline:none}
+  .editable tbody td[contenteditable]:focus{background:#fff8e1;box-shadow:inset 0 0 0 2px var(--sec06)}
+  .hint{font-size:.78rem;color:#8a96a6;margin-top:8px;padding-left:2px}
+  .hint::before{content:"✎ ";color:var(--sec06)}
+
+  /* 추천 후보 카드 */
+  .reco{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:13px;margin-top:6px}
+  .reco .rc{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 17px;
+    box-shadow:var(--shadow);border-top:3px solid var(--sec07)}
+  .reco .rc .rt{font-size:.71rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:var(--sec07);margin-bottom:7px}
+  .reco .rc .rn{font-weight:700;font-size:.92rem;letter-spacing:-.02em;margin-bottom:6px;line-height:1.4}
+  .reco .rc .rm{font-size:.83rem;color:var(--ink-soft);line-height:1.5}
+  .reco .rc .rs{font-family:var(--mono);font-weight:500;color:var(--roas-high)}
+
+  /* 주차 추이 미니 */
+  .trend td .wk{font-family:var(--mono);font-weight:500}
+  .up-arrow{color:var(--roas-high);font-weight:700}
+  .flat-arrow{color:var(--roas-mid);font-weight:700}
+
+  /* note 내부 단락 간격 */
+  .note p{margin:0 0 8px;text-wrap:pretty}
+  .note p:last-child{margin-bottom:0}
+  .note ul.tight{list-style:none;display:grid;gap:7px;margin:8px 0 0;font-size:.9rem}
+  .note ul.tight li{padding-left:14px;position:relative;line-height:1.55}
+  .note ul.tight li::before{content:"·";position:absolute;left:2px;color:var(--ink-soft)}
+
+  /* 표 셀 안 불릿 리스트 */
+  ul.cell-list{list-style:none;margin:0;padding:0;display:grid;gap:5px;font-size:.86rem;text-align:left;white-space:normal}
+  ul.cell-list li{padding-left:12px;position:relative;line-height:1.45}
+  ul.cell-list li::before{content:"·";position:absolute;left:1px;color:var(--ink-soft)}
+
+  /* 콘텐츠 캘린더 */
+  .cal{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:8px}
+  .cal .cal-h{font-family:var(--mono);font-size:.74rem;letter-spacing:.04em;color:var(--ink-soft);
+    text-align:center;padding-bottom:4px;font-weight:600}
+  .cal .day{background:var(--card);border:1px solid var(--line);border-radius:11px;padding:9px 9px 11px;
+    min-height:96px;display:flex;flex-direction:column;gap:7px}
+  .cal .day.empty{background:transparent;border-style:dashed;border-color:#e8ecf1}
+  .cal .dnum{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--ink-soft);text-align:right}
+  .cal .ev{font-size:.74rem;line-height:1.35;background:#f6f8fa;border-radius:7px;padding:6px 7px;
+    border-left:3px solid var(--sec02)}
+  .cal .ev .who{display:inline-block;font-size:.66rem;color:var(--ink-soft);margin-right:5px}
+  .cal .ev .typ{display:inline-block;font-size:.62rem;font-weight:600;padding:1px 6px;border-radius:6px;
+    margin-top:3px}
+  .typ.img{background:#eef4ff;color:#3a6ea5} .typ.ugc{background:#eaf6ec;color:#3d8b54}
+  .typ.pa{background:#f0ebfa;color:#7a5bc2}
+  .cal .ev.pa-ev{border-left-color:var(--sec06)} .cal .ev.ugc-ev{border-left-color:var(--sec04)}
+  .cal-week{font-family:var(--mono);font-size:.78rem;color:var(--accent0);font-weight:600;margin:18px 0 4px}
+  @media(max-width:760px){.cal{grid-template-columns:repeat(2,1fr)}.cal .cal-h{display:none}}
+
+  /* 제품별 아웃풋 카드 */
+  .out-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:8px}
+  @media(max-width:760px){.out-grid{grid-template-columns:1fr}}
+  .out-card{background:var(--card);border:1px solid var(--line);border-radius:13px;padding:15px 17px;
+    box-shadow:var(--shadow);border-top:3px solid var(--line)}
+  .out-card.c-elbow{border-top-color:var(--sec07)}
+  .out-card.c-neck{border-top-color:var(--sec02)}
+  .out-card.c-waist{border-top-color:var(--sec04)}
+  .out-card .oc-h{font-weight:700;font-size:.95rem;letter-spacing:-.02em;margin-bottom:10px}
+  .out-card .oc-h .cnt{font-family:var(--mono);font-size:.72rem;color:var(--ink-soft);font-weight:500;margin-left:6px}
+  .out-card ul{list-style:none;margin:0;padding:0;display:grid;gap:7px;font-size:.87rem}
+  .out-card li{padding-left:13px;position:relative;line-height:1.45}
+  .out-card li::before{content:"·";position:absolute;left:2px;color:var(--ink-soft)}
+  .out-card li .t{display:inline-block;font-size:.64rem;font-weight:600;padding:1px 6px;border-radius:5px;margin-left:5px;vertical-align:middle}
+  .t-vi{background:#eaf6ec;color:#3d8b54} .t-im{background:#eef4ff;color:#3a6ea5} .t-pa{background:#f0ebfa;color:#7a5bc2}
+
+  /* 제품별 고효율 소재 행 */
+  ul.mat-rows{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+  ul.mat-rows li{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:8px;
+    font-size:.84rem;line-height:1.35;padding-bottom:6px;border-bottom:1px solid var(--line)}
+  ul.mat-rows li:last-child{border-bottom:none;padding-bottom:0}
+  ul.mat-rows .mn{color:var(--ink);min-width:0}
+  ul.mat-rows .who2{font-size:.72rem;color:var(--ink-soft);white-space:nowrap}
+  ul.mat-rows .sp{font-family:var(--mono);font-size:.74rem;color:var(--ink-soft);white-space:nowrap;text-align:right;min-width:46px}
+  ul.mat-rows .ro{font-family:var(--mono);font-size:.84rem;color:var(--roas-high);white-space:nowrap;text-align:right;min-width:46px}
+  @media(max-width:760px){ul.mat-rows li{grid-template-columns:1fr auto auto}ul.mat-rows .who2{display:none}}
+
+  /* 소재 스크린샷 블록 */
+  .mat-block{margin-top:18px;background:var(--card);border:1px solid var(--line);border-radius:14px;
+    padding:16px 18px;box-shadow:var(--shadow)}
+  .mat-block .mb-h{display:flex;align-items:baseline;gap:9px;flex-wrap:wrap;margin-bottom:4px}
+  .mat-block .mb-h b{font-size:.98rem;letter-spacing:-.02em}
+  .mat-block .mb-h .tag{font-size:.66rem}
+  .mat-block .mb-desc{font-size:.86rem;color:var(--ink-soft);margin-bottom:11px;line-height:1.55}
+  .mat-block img{width:100%;height:auto;border-radius:9px;border:1px solid var(--line);display:block}
+  .mat-block .img-ph{width:100%;min-height:150px;border-radius:9px;border:1px dashed var(--line);
+    display:flex;align-items:center;justify-content:center;color:#aeb7c2;font-size:.82rem;background:#fafbfc}
+  .mat-block .cap{font-size:.74rem;color:#8a96a6;margin-top:7px}
+
+  /* 링크 버튼 */
+  .link-btn{display:inline-flex;align-items:center;gap:9px;margin-top:20px;text-decoration:none;
+    background:var(--accent0);color:#fff;font-size:.9rem;font-weight:600;letter-spacing:-.01em;
+    padding:12px 20px;border-radius:11px;box-shadow:var(--shadow);transition:opacity .15s}
+  .link-btn:hover{opacity:.88}
+  .link-btn .ic{font-size:1rem}
+  .link-btn .arr{margin-left:2px;opacity:.7}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- Masthead -->
+  <header class="mast">
+    <div class="kicker">마케팅 1팀 · 콘텐츠 주간 보고</div>
+    <h1>6월 콘텐츠 성과 보고서 <span class="yr">2026. 06 · 2주차</span></h1>
+    <p class="sub" style="display:none"></p>
+    <div class="kpi-banner">
+      <div class="cell"><div class="lbl">META 핵심ROAS</div><div class="v">243%</div></div>
+      <div class="cell"><div class="lbl">GFA 핵심ROAS</div><div class="v">178%</div></div>
+      <div class="cell"><div class="lbl">구글 핵심ROAS</div><div class="v">113%</div></div>
+      <div class="cell"><div class="lbl">최고효율 담당</div><div class="v" style="font-size:1.15rem">김승희 269%</div></div>
+    </div>
+  </header>
+
+  <!-- 1. 6월 성과 요약 -->
+  <section class="rv s2" style="animation-delay:.05s">
+    <div class="sec-head"><span class="sec-num">1</span><h2>6월 성과 요약</h2></div>
+    <p class="sec-desc">핵심 담당자 4그룹(김승희·최현진·김희진·PA) 기준 매체별 집계 (6월 누적) — META 243%, GFA 178%, 구글 리타겟 113%</p>
+    <div class="kpi-grid">
+      <div class="kpi green"><div class="lbl">META ROAS</div><div class="val">243<small>%</small></div><div class="delta up">광고비 4,073만 · 매출 9,906만</div></div>
+      <div class="kpi green"><div class="lbl">GFA ROAS</div><div class="val">178<small>%</small></div><div class="delta up">광고비 1,196만 · 매출 2,128만</div></div>
+      <div class="kpi"><div class="lbl">구글 리타겟 ROAS</div><div class="val">113<small>%</small></div><div class="delta up">광고비 375만 · 매출 425만</div></div>
+      <div class="kpi green"><div class="lbl">김승희 (최고)</div><div class="val">275<small>%</small></div><div class="delta up">META 버섯목 동력</div></div>
+    </div>
+  </section>
+
+  <!-- 2. 매체별 소재 성과 -->
+  <section class="rv s2" style="animation-delay:.1s">
+    <div class="sec-head"><span class="sec-num">2</span><h2>매체별 소재 성과</h2></div>
+    <p class="sec-desc">담당자 분류 기준 — 광고명에 PA가 포함되거나 김익환 담당 소재는 모두 <b>PA</b>로 집계 (박하영·오룸·유니제니·에이든팍 등)</p>
+
+    <!-- META -->
+    <div class="media-block">
+      <div class="mh"><span class="badge meta">META</span><b>아임웹 매출 기준</b><span class="sm">— 핵심 ROAS 243%</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <caption>META 담당자별 소재 성과 (6월 누적)</caption>
+          <thead><tr><th>담당자</th><th>소재 수</th><th>광고비</th><th>아임웹 매출</th><th>ROAS</th></tr></thead>
+          <tbody>
+            <tr><td><span class="fire">★</span> 김승희</td><td>29</td><td>21,034,982</td><td>57,760,589</td><td><span class="roas roas-high">275%</span></td></tr>
+            <tr><td>김희진</td><td>16</td><td>4,309,420</td><td>11,338,600</td><td><span class="roas roas-high">263%</span></td></tr>
+            <tr><td>최현진</td><td>23</td><td>14,915,422</td><td>29,496,602</td><td><span class="roas roas-high">198%</span></td></tr>
+            <tr><td>PA <span class="name-sm">(김익환·PA소재)</span></td><td>2</td><td>467,530</td><td>465,800</td><td><span class="roas roas-low">100%</span></td></tr>
+            <tr class="total"><td>합계</td><td>70</td><td>40,727,354</td><td>99,061,591</td><td><span class="roas roas-high">243%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- GFA -->
+    <div class="media-block">
+      <div class="mh"><span class="badge gfa">GFA</span><b>매체 매출 기준</b><span class="sm">— 핵심ROAS 178%</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <caption>GFA 담당자별 소재 성과 (6월 누적)</caption>
+          <thead><tr><th>담당자</th><th>소재 수</th><th>광고비</th><th>매체 매출</th><th>ROAS</th></tr></thead>
+          <tbody>
+            <tr><td>최현진</td><td>9</td><td>5,609,583</td><td>12,683,541</td><td><span class="roas roas-high">226%</span></td></tr>
+            <tr><td>김승희</td><td>8</td><td>1,122,502</td><td>1,954,412</td><td><span class="roas roas-high">174%</span></td></tr>
+            <tr><td>김희진</td><td>39</td><td>5,098,044</td><td>6,638,467</td><td><span class="roas roas-mid">130%</span></td></tr>
+            <tr><td>PA <span class="name-sm">(김익환)</span></td><td>4</td><td>131,974</td><td>0</td><td><span class="roas roas-low">0%</span></td></tr>
+            <tr class="total"><td>합계</td><td>60</td><td>11,962,103</td><td>21,276,420</td><td><span class="roas roas-high">178%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="note">
+        <span class="tag">GFA 포인트</span>
+        <p>최현진 <b>프로모션 고효율변형·혜택</b> 라인과 김희진 <b>스마트채널</b>(숨길·통증3개)이 효율 견인</p>
+        <p>PA(김익환)는 직접 전환 0이나, 조회·클릭으로 유입을 만들어 후속 전환에 기여하는 <b>상위 퍼널 워킹용 소재</b></p>
+      </div>
+    </div>
+
+    <!-- 구글 -->
+    <div class="media-block">
+      <div class="mh"><span class="badge ggl">구글</span><b>리타겟팅 · 6월 누적</b><span class="sm">— 핵심ROAS 113%</span></div>
+      <div class="tbl-wrap">
+        <table>
+          <caption>구글 리타겟팅 담당자별 성과 (6월 누적)</caption>
+          <thead><tr><th>담당자</th><th>라인 수</th><th>광고비</th><th>아임웹 매출</th><th>ROAS</th></tr></thead>
+          <tbody>
+            <tr><td>김희진</td><td>5</td><td>694,581</td><td>1,044,600</td><td><span class="roas roas-high">150%</span></td></tr>
+            <tr><td>PA</td><td>11</td><td>579,269</td><td>794,900</td><td><span class="roas roas-mid">137%</span></td></tr>
+            <tr><td>최현진</td><td>5</td><td>1,194,460</td><td>1,477,700</td><td><span class="roas roas-mid">124%</span></td></tr>
+            <tr><td>김승희</td><td>10</td><td>1,285,916</td><td>931,009</td><td><span class="roas roas-low">72%</span></td></tr>
+            <tr class="total"><td>합계</td><td>31</td><td>3,754,226</td><td>4,248,209</td><td><span class="roas roas-mid">113%</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 담당자별 성과 -->
+  <section class="rv s3" style="animation-delay:.15s">
+    <div class="sec-head"><span class="sec-num">3</span><h2>담당자별 성과 — 핵심 3인</h2></div>
+    <p class="sec-desc">담당자별 종합 — <b>카드·고효율 TOP은 6월 2주차 META 기준</b>(매체별 표·구글은 6월 누적), 버섯목·팔꿈치·프로모션 라인이 주요 동력</p>
+    <div class="twocol">
+      <div class="note good">
+        <span class="tag">★ 김승희 — 최고 효율·최대 집행</span>
+        <p><b>2주차 META 광고비 1,259만(집행 1위) · ROAS 277%</b></p>
+        <p>버섯목 키네메디칼벤치 시리즈가 핵심 동력 — 인체훅A 308%</p>
+        <p>일자목 신규 라인(머리떨굼C 398%)도 안착</p>
+      </div>
+      <div class="note good">
+        <span class="tag">★ 김희진 — 최고 ROAS</span>
+        <p><b>2주차 META ROAS 324% · 팔꿈치 헬스엘보가 견인</b></p>
+        <p>헬스엘보 근손실 538% · 홈쇼핑 대세감 513%</p>
+        <p>인플루언서 배드민턴(341%)·클라이밍 등 신규 호조</p>
+      </div>
+      <div class="note good">
+        <span class="tag">최현진 — 프로모션·홈쇼핑</span>
+        <p><b>2주차 META ROAS 165% · 집행 7,170만</b></p>
+        <p>수면제베개·가정의달C·홈쇼핑 실제리뷰 안정적</p>
+        <p>크립볼A 292% 등 목디스크 라인 호조</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. 고효율 소재 TOP -->
+  <section class="rv s1" style="animation-delay:.2s">
+    <div class="sec-head"><span class="sec-num">4</span><h2>🔥 고효율 소재 TOP</h2></div>
+    <p class="sec-desc red-mark">6월 2주차 META 아임웹 ROAS 상위 10 — ★는 <b>광고비 100만원 이상 &amp; ROAS 200% 이상</b>을 동시 충족한 대형 검증 소재</p>
+    <div class="tbl-wrap">
+      <table>
+        <caption>고효율 소재 TOP 10 (META · 6월 2주차 · 아임웹 ROAS순)</caption>
+        <thead><tr><th>소재</th><th>담당</th><th>광고비</th><th>아임웹 매출</th><th>ROAS</th></tr></thead>
+        <tbody>
+          <tr><td>팔꿈치_헬스엘보_근손실</td><td>김희진</td><td>343,849</td><td>1,848,200</td><td><span class="roas roas-high">538%</span></td></tr>
+          <tr><td>홈쇼핑_대세감(1위3분완판)</td><td>김희진</td><td>50,054</td><td>256,800</td><td><span class="roas roas-high">513%</span></td></tr>
+          <tr><td>일자목_머리떨굼C(공감스트레칭)</td><td>김승희</td><td>293,939</td><td>1,170,700</td><td><span class="roas roas-high">398%</span></td></tr>
+          <tr><td>목디스크_벤치마킹(목베개+)</td><td>김희진</td><td>287,245</td><td>1,136,900</td><td><span class="roas roas-high">396%</span></td></tr>
+          <tr><td>팔꿈치_인플루언서_배드민턴</td><td>김희진</td><td>90,561</td><td>308,900</td><td><span class="roas roas-high">341%</span></td></tr>
+          <tr><td>버섯목_4주차C(자가진단)</td><td>김승희</td><td>888,790</td><td>2,887,460</td><td><span class="roas roas-high">325%</span></td></tr>
+          <tr><td>허편케_실험용_디스크수술훅</td><td>김희진</td><td>98,472</td><td>309,900</td><td><span class="roas roas-high">315%</span></td></tr>
+          <tr><td>버섯목_키네메디칼벤치B(틱톡훅)</td><td>김승희</td><td>210,922</td><td>660,000</td><td><span class="roas roas-high">313%</span></td></tr>
+          <tr><td>팔꿈치_인플루언서_전부</td><td>김희진</td><td>148,310</td><td>462,800</td><td><span class="roas roas-high">312%</span></td></tr>
+          <tr style="background:#fbf3ea"><td><span class="fire">★</span> 버섯목_키네메디칼벤치A(인체훅)</td><td>김승희</td><td>4,762,441</td><td>14,654,000</td><td><span class="roas fire roas-high">308%</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h">📦 제품별 고효율 소재 (2주차 · 아임웹 ROAS 250%↑)</h3>
+    <div class="out-grid" style="grid-template-columns:repeat(2,1fr)">
+      <div class="out-card c-neck">
+        <div class="oc-h">목마사지베개 V2<span class="cnt">총 광고비 2,111만</span></div>
+        <ul class="mat-rows">
+          <li><span class="mn">홈쇼핑 대세감(1위3분완판)</span> <span class="who2">김희진</span><span class="sp">5.0만</span><b class="ro">513%</b></li>
+          <li><span class="mn">일자목 머리떨굼C(공감스트레칭)</span> <span class="who2">김승희</span><span class="sp">29.4만</span><b class="ro">398%</b></li>
+          <li><span class="mn">버섯목 4주차C(자가진단)</span> <span class="who2">김승희</span><span class="sp">88.9만</span><b class="ro">325%</b></li>
+          <li><span class="mn">버섯목 키네벤치B(틱톡훅)</span> <span class="who2">김승희</span><span class="sp">21.1만</span><b class="ro">313%</b></li>
+          <li><span class="mn">버섯목 키네벤치A(인체훅)</span> <span class="who2">김승희</span><span class="sp">476만</span><b class="ro">308%</b></li>
+          <li><span class="mn">목디스크 크립볼A</span> <span class="who2">최현진</span><span class="sp">9.2만</span><b class="ro">292%</b></li>
+          <li><span class="mn">버섯목 키네벤치D(행동유도)</span> <span class="who2">김승희</span><span class="sp">100만</span><b class="ro">289%</b></li>
+          <li><span class="mn">버섯목 단컷볼록살</span> <span class="who2">김승희</span><span class="sp">9.1만</span><b class="ro">283%</b></li>
+          <li><span class="mn">버섯목 인간BA</span> <span class="who2">김승희</span><span class="sp">35.3만</span><b class="ro">259%</b></li>
+        </ul>
+      </div>
+      <div class="out-card c-elbow">
+        <div class="oc-h">팔꿈치 마사지기<span class="cnt">총 광고비 772만</span></div>
+        <ul class="mat-rows">
+          <li><span class="mn">헬스엘보 근손실</span> <span class="who2">김희진</span><span class="sp">34.4만</span><b class="ro">538%</b></li>
+          <li><span class="mn">인플루언서 배드민턴</span> <span class="who2">김희진</span><span class="sp">9.1만</span><b class="ro">341%</b></li>
+          <li><span class="mn">인플루언서 전부</span> <span class="who2">김희진</span><span class="sp">14.8만</span><b class="ro">312%</b></li>
+          <li><span class="mn">헬스엘보 혜택디벨</span> <span class="who2">김희진</span><span class="sp">45.0만</span><b class="ro">308%</b></li>
+          <li><span class="mn">희진님벤치C(뼈소스훅)</span> <span class="who2">김승희</span><span class="sp">234만</span><b class="ro">265%</b></li>
+          <li><span class="mn">팔꿈치관절염</span> <span class="who2">김희진</span><span class="sp">36.9만</span><b class="ro">251%</b></li>
+        </ul>
+      </div>
+      <div class="out-card c-waist">
+        <div class="oc-h">허리편한케어<span class="cnt">총 광고비 150만</span></div>
+        <ul class="mat-rows">
+          <li><span class="mn">실험용 디스크수술훅</span> <span class="who2">김희진</span><span class="sp">9.8만</span><b class="ro">315%</b></li>
+          <li><span class="mn">프로모션 마진포기</span> <span class="who2">최현진</span><span class="sp">5.2만</span><b class="ro">295%</b></li>
+        </ul>
+      </div>
+      <div class="out-card" style="border-top-color:var(--sec03)">
+        <div class="oc-h">목베개 플러스<span class="cnt">총 광고비 767만</span></div>
+        <ul class="mat-rows">
+          <li><span class="mn">목디스크 벤치마킹</span> <span class="who2">김희진</span><span class="sp">28.7만</span><b class="ro">396%</b></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="rv s7" style="animation-delay:.25s">
+    <div class="sec-head"><span class="sec-num">5</span><h2>🚀 콘텐츠 제작 계획</h2></div>
+    <p class="sec-desc">금주 콘텐츠 제작 계획 — 고효율 검증 소재를 어떤 콘텐츠로 확장할지 정리</p>
+
+    <h3 class="sub-h">✅ 금주 콘텐츠 아웃풋 예상</h3>
+    <div class="out-grid">
+      <div class="out-card c-neck">
+        <div class="oc-h">목베개<span class="cnt">VI 3 · GFA 8</span></div>
+        <ul>
+          <li>유목민 VI 기획(내부)<span class="t t-vi">VI</span></li>
+          <li>일자목 GFA<span class="t t-im">GFA</span></li>
+          <li>유목민 PA<span class="t t-pa">PA</span></li>
+        </ul>
+      </div>
+      <div class="out-card c-waist">
+        <div class="oc-h">허편케<span class="cnt">VI 3</span></div>
+        <ul>
+          <li>VI 신규 기획 — 고효율 콘텐츠 활용<span class="t t-vi">VI</span></li>
+          <li>슬룸 원데이 브이로그 PA<span class="t t-pa">PA</span></li>
+        </ul>
+      </div>
+      <div class="out-card c-elbow">
+        <div class="oc-h">팔꿈치<span class="cnt">VI 1</span></div>
+        <ul>
+          <li>VI 신규 기획 — 임상 소스 활용<span class="t t-vi">VI</span></li>
+          <li>타노스 가이드 작성</li>
+          <li>유튜버 PA(허편케·팔꿈치)<span class="t t-pa">PA</span></li>
+        </ul>
+      </div>
+      <div class="out-card" style="border-top-color:var(--sec05)">
+        <div class="oc-h">프로모션<span class="cnt">IM 16 · VI 8</span></div>
+        <ul>
+          <li>블루프라이데이 프로모션 준비<span class="t t-im">IM</span></li>
+          <li>프로모션 IM 16건 · VI 8건<span class="t t-vi">VI</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <h3 class="sub-h">✅ 담당자별 콘텐츠 현황</h3>
+    <div class="tbl-wrap">
+      <table>
+        <caption>담당자별 업무 · 아웃풋 예상 · 차주 일정</caption>
+        <thead><tr><th>담당</th><th>주요 업무</th><th>아웃풋 예상</th></tr></thead>
+        <tbody>
+          <tr>
+            <td>희진</td>
+            <td><ul class="cell-list"><li>허편케 VI 신규 기획 — 고효율 콘텐츠 활용</li><li>슬룸 원데이 브이로그 PA</li></ul></td>
+            <td><ul class="cell-list"><li>허편케 VI 3건</li></ul></td>
+          </tr>
+          <tr>
+            <td>현진</td>
+            <td><ul class="cell-list"><li>블루프라이데이 프로모션 준비</li><li>목베개 유목민 VI 기획(내부)</li><li>목베개 일자목 GFA</li><li>목베개 유목민 PA</li></ul></td>
+            <td><ul class="cell-list"><li>프로모션 IM 16건 · VI 8건</li><li>목베개 VI 1건 · GFA 6건</li></ul></td>
+          </tr>
+          <tr>
+            <td>승희</td>
+            <td><ul class="cell-list"><li>팔꿈치 VI 신규 기획 — 임상 소스 활용</li><li>목베개 VI 신규 기획 — 신규 후킹 소스 촬영·버섯목 에스테틱 컨셉 협업 요청</li><li>팔꿈치 타노스 가이드 작성</li><li>허편케·팔꿈치 유튜버 PA</li></ul></td>
+            <td><ul class="cell-list"><li>팔꿈치 VI 1건</li><li>목베개 VI 1건</li></ul></td>
+          </tr>
+          <tr class="total">
+            <td>TTL</td>
+            <td>—</td>
+            <td><ul class="cell-list"><li>프로모션 IM 16 · VI 8</li><li>허편케 VI 3 · 목베개 VI 3 · 팔꿈치 VI 1</li><li>목베개 GFA 8</li></ul></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h3 class="sub-h">📅 6월 콘텐츠 캘린더</h3>
+
+    <div class="cal-week">6월 3주차</div>
+    <div class="cal">
+      <div class="cal-h">월</div><div class="cal-h">화</div><div class="cal-h">수</div><div class="cal-h">목</div><div class="cal-h">금</div>
+      <div class="day"><div class="dnum">15</div>
+        <div class="ev">블루프라이데이 프로모션 소재 제작<br><span class="who">현진</span></div>
+      </div>
+      <div class="day empty"><div class="dnum">16</div></div>
+      <div class="day"><div class="dnum">17</div>
+        <div class="ev pa-ev">에이든팍 2차 활용<br><span class="who">승희</span><span class="typ pa">PA 영상</span></div>
+      </div>
+      <div class="day"><div class="dnum">18</div>
+        <div class="ev ugc-ev">팔꿈치_혈행개선<br><span class="who">승희</span><span class="typ ugc">UGC 영상</span></div>
+        <div class="ev ugc-ev">허편케V2_협착증 디벨롭<br><span class="who">희진</span><span class="typ ugc">UGC 영상</span></div>
+        <div class="ev">GFA 일자목 소재 6건<br><span class="who">현진</span></div>
+      </div>
+      <div class="day"><div class="dnum">19</div>
+        <div class="ev ugc-ev">목베개_일자목 수술훅<br><span class="who">승희</span><span class="typ ugc">UGC 영상</span></div>
+        <div class="ev">허편케V2_홈쇼핑 디벨롭<br><span class="who">희진·릴스</span></div>
+        <div class="ev">목베개 유목민 내부 콘텐츠 1건<br><span class="who">현진</span></div>
+        <div class="ev ugc-ev">[허편케] 촬영형 콘텐츠 아웃풋 2건<br><span class="who">승희</span><span class="typ ugc">UGC 영상</span></div>
+      </div>
+    </div>
+  </section>
+  <section class="rv s5" style="animation-delay:.3s">
+    <div class="sec-head"><span class="sec-num">6</span><h2>구글 주차별 반등 추세</h2></div>
+    <p class="sec-desc">리타겟 진입 후 <b>PA + 고효율 소재 세팅</b>으로 운영 — 6월 2주차에 검증 소재가 동반 반등하며 누적 ROAS 113% 회복</p>
+    <div class="tbl-wrap trend">
+      <table>
+        <caption>소재별 구글 리타겟팅 ROAS 주차 추이</caption>
+        <thead><tr><th>소재</th><th>담당</th><th>6월 1주</th><th>6월 2주</th><th>흐름</th></tr></thead>
+        <tbody>
+          <tr><td>키네벤치A(인체훅)</td><td>김승희</td><td><span class="wk roas-low">0%</span></td><td><span class="wk roas-high">267%</span></td><td><span class="up-arrow">▲ 반등</span></td></tr>
+          <tr><td>에이든팍_수면장애</td><td>PA</td><td><span class="wk roas-mid">85%</span></td><td><span class="wk roas-high">259%</span></td><td><span class="up-arrow">▲ 2주 급등</span></td></tr>
+          <tr><td>키네벤치B(틱톡훅)</td><td>김승희</td><td><span class="wk roas-low">0%</span></td><td><span class="wk roas-high">189%</span></td><td><span class="up-arrow">▲ 전환</span></td></tr>
+          <tr><td>딱딱뒷목 디벨롭C</td><td>최현진</td><td><span class="wk roas-low">0%</span></td><td><span class="wk roas-high">186%</span></td><td><span class="up-arrow">▲ 전환</span></td></tr>
+          <tr><td>경추_경추이해</td><td>최현진</td><td><span class="wk roas-low">0%</span></td><td><span class="wk roas-high">159%</span></td><td><span class="up-arrow">▲ 안착</span></td></tr>
+          <tr><td>리빙인플(여자)B</td><td>김희진</td><td><span class="wk roas-mid">163%</span></td><td><span class="wk roas-low">80%</span></td><td><span class="flat-arrow">▼ 하락</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="disc" style="padding-left:2px">에어리프팅(김희진)·경추이해(최현진)는 2주차에 매출 발생하며 검증 — 본격 증액은 집행량 확보 후 판단</p>
+  </section>
+
+  <!-- 7. 소재 디벨롭·확장 -->
+  <section class="rv s7" style="animation-delay:.35s">
+    <div class="sec-head"><span class="sec-num">7</span><h2>🚀 소재 디벨롭·확장 방향</h2></div>
+    <p class="sec-desc">제품별로 검증된 소재를 어떻게 확장할지 정리 — 성과 난 소재는 베리에이션·증액, 부진 라인은 신규 소구점으로 전환</p>
+
+    <a class="link-btn" href="https://app.notion.com/p/6-3-380d64378d488044a17be8e327a16318?source=copy_link" target="_blank" rel="noopener">
+      <span class="ic">📄</span>6월 3주차 콘텐츠 아이데이션 회의록<span class="arr">↗</span>
+    </a>
+
+    <h3 class="sub-h">🗒 3주차 회의 요약</h3>
+    <div class="note">
+      <span class="tag">제품별 디벨롭 방향</span>
+      <p><b>허편케 V2</b> 고효율 소재(황은인 협착증) 30대→60대 남성 페르소나 변경, 화자 사용자/전문의 두 버전 시도 — 홈쇼핑 소재는 현진 목베개 댓글·임상 형식 적용(임상은 상하좌우+ems gif·논문 반영)</p>
+      <p><b>목베개 V2</b> 에이든팍 일자목 수술후기 후킹 추가, 소품 촬영(허편케 동시 촬영), 버섯목 에스테틱 컨셉 촬영 요청(아웃풋 7월) — 유튜브 정보형 릴스 연출·N주차 단계별 B&A를 검증 방향으로</p>
+      <p><b>팔꿈치</b> 임상 소스로 혈행개선·통증완화 콘텐츠, 헤어디자이너 페르소나(테니스엘보) 차주 시도</p>
+    </div>
+    <div class="note">
+      <span class="tag">PA·브랜디드 현황</span>
+      <p><b>베개 유목민</b> 빛나(뒷목·뷰티)·수하(수면장애) 6/22 업로드 예정, 채원(버섯목) 재컨택 — 슬룸 원데이 찬희 컨택 중(노은 단가 120만)</p>
+      <p><b>유튜버</b> 랑권TV(팔꿈치) 6/28 업로드, 맨즈바닥(허편케V2) 단가 60만 조건 검토 — 허편케V2 PA 신규 9명 콜드메일 완료(4명 견적 회신)</p>
+      <p><b>브랜디드</b> 개발자·고객 인터뷰형, 경로당 CSR 리뉴얼 제품 재촬영 — 전문가형(허편케 등그림·버섯목 에스테틱)은 콘텐츠팀 통해 차주 진행</p>
+    </div>
+
+
+    <div class="note good">
+      <span class="tag">운영 — 신규 소재 분리 세팅</span>
+      <p>버섯목 GFA 디벨롭·확장 VI, 일자목 신규 VI는 <b>별도 신규 그룹</b>으로 세팅해 기존 고효율 소재와 경쟁 없이 운영</p>
+      <p>검증된 건만 증액하는 계단식 구조 적용</p>
+    </div>
+    <div class="note">
+      <span class="tag">매체 — 확장 우선순위</span>
+      <p><b>PA</b> 에이든팍·박하영 목주름 소구로 상위 퍼널 워킹 지속</p>
+      <p><b>구글</b> 리타겟 2주차 반등 소재 증액, 김희진 약한 소재 교체</p>
+    </div>
+
+    <h3 class="sub-h">🖼 신규 진입·디벨롭 소재</h3>
+
+    <div class="mat-block">
+      <div class="mb-h"><b>목베개 — 일자목</b><span class="tag" style="background:#eef4ff;color:#3a6ea5">신규 소구점</span></div>
+      <div class="mb-desc">일자목 디스크 수술 후 집관리 후킹 — 에이든팍 수술후기 진정성 연출로 상위 퍼널 진입</div>
+      <div class="img-ph">이미지 추가 예정</div>
+    </div>
+
+    <div class="mat-block">
+      <div class="mb-h"><b>허편케 — 척추측만증</b><span class="tag" style="background:#fdeef0;color:#c2557a">디벨롭</span></div>
+      <div class="mb-desc">고효율 협착증 소재 디벨롭 — 60대 남성 페르소나·등그림 컨셉으로 척추측만증 소구 확장</div>
+      <div class="img-ph">이미지 추가 예정</div>
+    </div>
+
+    <div class="mat-block">
+      <div class="mb-h"><b>허편케 — 부모님 겨냥</b><span class="tag" style="background:#fdeef0;color:#c2557a">신규 타깃</span></div>
+      <div class="mb-desc">부모님 대상 효도·선물 소구 — 60대 페르소나 기반 가족 구매 동기 자극</div>
+      <div class="img-ph">이미지 추가 예정</div>
+    </div>
+
+    <div class="mat-block">
+      <div class="mb-h"><b>팔꿈치 — 질병·벤치마킹</b><span class="tag" style="background:#eaf6ec;color:#3d8b54">임상·디벨롭</span></div>
+      <div class="mb-desc">임상 소스 활용 혈행개선·통증완화 콘텐츠 — 현진 목베개 홈쇼핑 긍정 소재 벤치마킹</div>
+      <div class="img-ph">이미지 추가 예정</div>
+    </div>
+  </section>
+
+  <footer>
+    <span>마케팅 1팀 · 6월 콘텐츠 주간 보고서</span>
+    <span>출처: 메타·GFA·구글 보고서 26Y · 작성 2026.06</span>
+  </footer>
+
+</div>
+</body>
+</html>
